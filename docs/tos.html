@@ -1,88 +1,425 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>TOS</title>
+    <meta name="description" content="Terms of Service governing the use of WHITEWOLF-TOOLS.">
+    <title>TOS — WHITE WOLF</title>
     <link rel="icon" href="https://i.postimg.cc/gk3fSryy/Icon.jpg" type="image/x-icon">
-    <link rel="stylesheet" href="static/styles/style.css">
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@300;400;500;600&display=swap" rel="stylesheet">
     <style>
-    .material-symbols-outlined {
-    font-variation-settings:
-    'FILL' 0,
-    'wght' 400,
-    'GRAD' 0,
-    'opsz' 24
-    }
-    </style>
+        :root {
+            color-scheme: dark;
+            --bg: #0d0d0d;
+            --surface: #111111;
+            --border: #2a2a2a;
+            --text: #c8c8c8;
+            --muted: #4a4a4a;
+            --dim: #6a6a6a;
+            --white: #efefef;
+            --accent: #4fc3f7;
+        }
 
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 13px;
+            line-height: 1.7;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        a { color: var(--accent); text-decoration: none; }
+        a:hover { text-decoration: underline; }
+
+        :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+        nav {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+            padding: 0 48px;
+            height: 52px;
+            border-bottom: 1px solid var(--border);
+            background: var(--bg);
+        }
+
+        @supports (backdrop-filter: blur(8px)) {
+            nav { background: rgba(13, 13, 13, 0.92); backdrop-filter: blur(8px); }
+        }
+
+        .nav-left, .nav-right { display: flex; align-items: center; gap: 12px; }
+        .nav-left { gap: 32px; }
+
+        .nav-logo {
+            font-size: .8rem;
+            font-weight: 600;
+            color: var(--white);
+            letter-spacing: .15em;
+            text-decoration: none;
+            text-transform: uppercase;
+        }
+
+        .nav-logo:hover { text-decoration: none; }
+
+        .btn {
+            font-family: inherit;
+            font-size: .72rem;
+            padding: 6px 16px;
+            border-radius: 4px;
+            border: 1px solid var(--border);
+            background: transparent;
+            color: var(--dim);
+            text-decoration: none;
+            letter-spacing: .05em;
+            cursor: pointer;
+            transition: opacity .15s, color .15s, border-color .15s;
+        }
+
+        .btn:hover { opacity: .75; text-decoration: none; }
+        .btn[aria-current="page"] { color: var(--accent); border-color: var(--accent); }
+
+        .page-header {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 64px 48px 48px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            gap: 24px;
+        }
+
+        .page-header h1 {
+            font-size: clamp(1.6rem, 4vw, 2.4rem);
+            font-weight: 600;
+            color: var(--white);
+            letter-spacing: .1em;
+            line-height: 1;
+            margin-bottom: 12px;
+        }
+
+        .page-header p { font-size: .75rem; color: var(--dim); font-weight: 300; }
+
+        .doc-meta {
+            font-size: .65rem;
+            color: var(--muted);
+            text-align: right;
+            white-space: nowrap;
+        }
+
+        .doc-meta span {
+            display: block;
+            font-size: 1.4rem;
+            font-weight: 600;
+            color: var(--white);
+            letter-spacing: .05em;
+            line-height: 1.2;
+        }
+
+        .section-divider {
+            border: none;
+            border-top: 1px solid var(--border);
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 48px 48px 80px;
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 28px;
+        }
+
+        .section-label {
+            font-size: .62rem;
+            letter-spacing: .18em;
+            color: var(--muted);
+            text-transform: uppercase;
+            white-space: nowrap;
+        }
+
+        .section-line { flex: 1; height: 1px; background: var(--border); }
+
+        .legal-doc {
+            background: var(--surface);
+            border: 1px solid var(--accent);
+            border-radius: 6px;
+            padding: 8px 40px;
+        }
+
+        .doc-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 16px;
+            padding: 24px 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .doc-top strong { font-size: .8rem; color: var(--white); font-weight: 600; }
+        .doc-top time { font-size: .65rem; color: var(--muted); white-space: nowrap; }
+
+        .clause {
+            display: grid;
+            grid-template-columns: 44px 1fr;
+            gap: 16px;
+            padding: 24px 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .clause:last-child { border-bottom: none; }
+
+        .clause-num {
+            font-size: .7rem;
+            color: var(--accent);
+            letter-spacing: .1em;
+            padding-top: 3px;
+        }
+
+        .clause h2 {
+            font-size: .85rem;
+            font-weight: 500;
+            color: var(--white);
+            margin-bottom: 8px;
+        }
+
+        .clause p { font-size: .78rem; color: var(--dim); line-height: 1.8; font-weight: 300; }
+        .clause p + p { margin-top: 8px; }
+
+        .doc-note {
+            margin-top: 24px;
+            font-size: .68rem;
+            color: var(--muted);
+            text-align: center;
+        }
+
+        dialog {
+            max-width: 440px;
+            width: calc(100% - 40px);
+            padding: 28px;
+            border: 1px solid var(--accent);
+            border-radius: 6px;
+            background: var(--surface);
+            color: var(--text);
+            font-family: inherit;
+            font-size: .78rem;
+            line-height: 1.8;
+        }
+
+        dialog::backdrop { background: rgba(0, 0, 0, 0.75); }
+
+        dialog h2 {
+            font-size: .9rem;
+            font-weight: 500;
+            color: var(--white);
+            margin-bottom: 12px;
+        }
+
+        .dialog-actions { display: flex; justify-content: flex-end; margin-top: 24px; }
+
+        footer {
+            border-top: 1px solid var(--border);
+            padding: 24px 48px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .footer-copy { font-size: .65rem; color: var(--muted); letter-spacing: .05em; }
+        .footer-links { display: flex; gap: 20px; }
+
+        .footer-link {
+            font-size: .65rem;
+            color: var(--muted);
+            text-decoration: none;
+            letter-spacing: .05em;
+            transition: color .15s;
+        }
+
+        .footer-link:hover { color: var(--dim); text-decoration: none; }
+
+        @media (max-width: 700px) {
+            nav, footer { padding-left: 20px; padding-right: 20px; }
+            .nav-left { gap: 16px; }
+            .nav-left .nav-logo { font-size: .7rem; }
+            .page-header { padding: 40px 20px 32px; flex-direction: column; align-items: flex-start; }
+            .doc-meta { text-align: left; }
+            .container { padding: 32px 20px 60px; }
+            .legal-doc { padding: 4px 20px; }
+            .doc-top { flex-direction: column; gap: 4px; }
+            .clause { grid-template-columns: 1fr; gap: 4px; }
+            footer { flex-direction: column; align-items: flex-start; gap: 12px; }
+            .footer-links { flex-wrap: wrap; gap: 12px 20px; }
+        }
+    </style>
 </head>
 <body>
-    </div>
-
-    <button id="open">Ouvrir Explication</button>
-    <div id="popup" class="popup">
-        <div class="popup-content">
-            <p>Bonjour ce site et pour m'entrainer</p>
-            <p>Merci de votre compation</p>
-            <button id="close">Fermer</button>
+    <nav>
+        <div class="nav-left">
+            <a class="nav-logo" href="index.html">WHITE WOLF</a>
         </div>
-    </div>
+        <div class="nav-right">
+            <a class="btn" href="tos.html" aria-current="page">TOS</a>
+            <a class="btn" href="cgu.html">CGU</a>
+            <a class="btn" href="contributeur.html">contributors</a>
+            <button class="btn" id="about-open" type="button">about</button>
+            <a class="btn" href="index.html">← retour</a>
+        </div>
+    </nav>
 
-    <button class="btn">
-        RETOUR
-    </button>
-    <div>
-        <h1 id="allo">
-            <!--
-                Title in script
-            -->
-        </h1>
-    </div>
-    
-    <div>
-        <strong>
-            <p style="white-space: pre-line; text-align: center; justify-content: center;" class="txt">
-                <span class="material-symbols-outlined" id="arbi">
-                    flag
-                </span>
-            Terms of Service — WHITEWOLF-TOOLS
+    <header class="page-header">
+        <div>
+            <h1>TOS</h1>
+            <p>Terms of Service — WHITEWOLF-TOOLS</p>
+        </div>
+        <div class="doc-meta">
+            <span>09</span>
+            clauses
+        </div>
+    </header>
 
-            Acceptance of Terms:
-            By using WHITEWOLF-TOOLS, you agree to these Terms of Service. If you do not agree, stop using the tool immediately.
+    <hr class="section-divider">
 
-            Description:
-            WHITEWOLF-TOOLS is an open-source Python toolkit for educational and development purposes. It is provided “as is”.
+    <main class="container">
+        <div class="section-header">
+            <span class="section-label">Legal information</span>
+            <div class="section-line"></div>
+        </div>
 
-            Acceptable Use:
-            You agree NOT to use the tool for illegal or harmful activities, hacking, malware distribution, system disruption, or unauthorized resale.
+        <article class="legal-doc">
+            <div class="doc-top">
+                <strong>Terms of Service — WHITEWOLF-TOOLS</strong>
+                <time datetime="2026-06-22">Last updated: 22 June 2026</time>
+            </div>
 
-            Responsibility:
-            You are fully responsible for how you use the tool. The author is not liable for any damages, data loss, or issues caused by usage.
+            <section class="clause">
+                <span class="clause-num">01</span>
+                <div>
+                    <h2>Acceptance of Terms</h2>
+                    <p>By using WHITEWOLF-TOOLS, you agree to these Terms of Service.</p>
+                    <p>If you do not agree, stop using the toolkit immediately.</p>
+                </div>
+            </section>
 
-            No Warranty:
-            The tool is provided without any guarantees of performance, security, or reliability.
+            <section class="clause">
+                <span class="clause-num">02</span>
+                <div>
+                    <h2>Description</h2>
+                    <p>WHITEWOLF-TOOLS is an open-source Python toolkit for educational and development purposes.</p>
+                    <p>It is provided “as is”, without warranty of any kind.</p>
+                </div>
+            </section>
 
-            Limitation of Liability:
-            The author is not responsible for any direct or indirect damages, including financial loss or system failure.
+            <section class="clause">
+                <span class="clause-num">03</span>
+                <div>
+                    <h2>Acceptable Use</h2>
+                    <p>You agree not to use the toolkit for illegal or harmful activities, including hacking, malware distribution, system disruption, spam, or unauthorized resale.</p>
+                </div>
+            </section>
 
-            External Services:
-            The tool may use third-party libraries. The author is not responsible for external services or APIs.
+            <section class="clause">
+                <span class="clause-num">04</span>
+                <div>
+                    <h2>Responsibility</h2>
+                    <p>You are fully responsible for how you use the toolkit.</p>
+                    <p>The author is not liable for any damage, data loss, or incident caused by its use.</p>
+                </div>
+            </section>
 
-            Changes:
-            These terms may be updated at any time. Continued use means acceptance of changes.
+            <section class="clause">
+                <span class="clause-num">05</span>
+                <div>
+                    <h2>No Warranty</h2>
+                    <p>The toolkit is provided without guarantees of performance, security, merchantability, or reliability.</p>
+                </div>
+            </section>
 
-            Contact:
-            https://github.com/Python-loving/WHITEWOLF-TOOLS
-            </p>
-        </strong>
-    </div>
+            <section class="clause">
+                <span class="clause-num">06</span>
+                <div>
+                    <h2>Limitation of Liability</h2>
+                    <p>The author is not responsible for direct or indirect damages, including financial loss or system failure, arising from the use of the toolkit.</p>
+                </div>
+            </section>
 
-    <p id="copy">
-        © 2026 WHITEWOLF-TOOLS
-    </p>
+            <section class="clause">
+                <span class="clause-num">07</span>
+                <div>
+                    <h2>External Services</h2>
+                    <p>The toolkit may rely on third-party libraries and services.</p>
+                    <p>The author is not responsible for their availability, content, or privacy practices.</p>
+                </div>
+            </section>
 
-    <script src="static/scripttos.js"></script>
+            <section class="clause">
+                <span class="clause-num">08</span>
+                <div>
+                    <h2>Changes</h2>
+                    <p>These terms may be updated at any time.</p>
+                    <p>Continued use after an update constitutes acceptance of the revised terms.</p>
+                </div>
+            </section>
+
+            <section class="clause">
+                <span class="clause-num">09</span>
+                <div>
+                    <h2>Contact</h2>
+                    <p>Questions and feedback: <a href="https://github.com/Python-loving/WHITEWOLF-TOOLS" target="_blank" rel="noopener">github.com/Python-loving/WHITEWOLF-TOOLS ↗</a></p>
+                </div>
+            </section>
+        </article>
+
+        <p class="doc-note">French version available on the <a href="cgu.html">CGU page</a>.</p>
+    </main>
+
+    <dialog id="about-dialog" aria-labelledby="about-title">
+        <h2 id="about-title">About this page</h2>
+        <p>This site is a personal training project. Thanks for your understanding.</p>
+        <div class="dialog-actions">
+            <button class="btn" id="about-close" type="button">Close</button>
+        </div>
+    </dialog>
+
+    <footer>
+        <span class="footer-copy">© 2026 WHITE WOLF — MIT License</span>
+        <div class="footer-links">
+            <a class="footer-link" href="index.html">Home</a>
+            <a class="footer-link" href="cgu.html">CGU</a>
+            <a class="footer-link" href="contributeur.html">Contributors</a>
+            <a class="footer-link" href="https://github.com/Python-loving/WHITEWOLF-TOOLS">GitHub</a>
+        </div>
+    </footer>
+
+    <script>
+        (() => {
+            const dialog = document.getElementById("about-dialog");
+
+            document.getElementById("about-open").addEventListener("click", () => dialog.showModal());
+            document.getElementById("about-close").addEventListener("click", () => dialog.close());
+            dialog.addEventListener("click", (event) => {
+                if (event.target === dialog) dialog.close();
+            });
+        })();
+    </script>
 </body>
 </html>

@@ -3,111 +3,431 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CGU</title>
+    <meta name="description" content="Conditions Générales d’Utilisation de WHITEWOLF-TOOLS.">
+    <title>CGU — WHITE WOLF</title>
     <link rel="icon" href="https://i.postimg.cc/gk3fSryy/Icon.jpg" type="image/x-icon">
-    <link rel="stylesheet" href="static/styles/styles.css">
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@300;400;500;600&display=swap" rel="stylesheet">
     <style>
-    .material-symbols-outlined {
-    font-variation-settings:
-    'FILL' 0,
-    'wght' 400,
-    'GRAD' 0,
-    'opsz' 24
-    }
-    .material-symbols-outlined {
-    font-variation-settings:
-    'FILL' 0,
-    'wght' 400,
-    'GRAD' 0,
-    'opsz' 24
-    }
+        :root {
+            color-scheme: dark;
+            --bg: #0d0d0d;
+            --surface: #111111;
+            --border: #2a2a2a;
+            --text: #c8c8c8;
+            --muted: #4a4a4a;
+            --dim: #6a6a6a;
+            --white: #efefef;
+            --accent: #4fc3f7;
+        }
+
+        :root[data-theme="light"] {
+            color-scheme: light;
+            --bg: #f5f5f5;
+            --surface: #ffffff;
+            --border: #d6d6d6;
+            --text: #333333;
+            --muted: #777777;
+            --dim: #555555;
+            --white: #111111;
+            --accent: #0277bd;
+        }
+
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 13px;
+            line-height: 1.7;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        a { color: var(--accent); text-decoration: none; }
+        a:hover { text-decoration: underline; }
+
+        :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+        nav {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+            padding: 0 48px;
+            height: 52px;
+            border-bottom: 1px solid var(--border);
+            background: var(--bg);
+        }
+
+        @supports (backdrop-filter: blur(8px)) {
+            nav { background: color-mix(in srgb, var(--bg) 92%, transparent); backdrop-filter: blur(8px); }
+        }
+
+        .nav-left, .nav-right { display: flex; align-items: center; gap: 12px; }
+        .nav-left { gap: 32px; }
+
+        .nav-logo {
+            font-size: .8rem;
+            font-weight: 600;
+            color: var(--white);
+            letter-spacing: .15em;
+            text-decoration: none;
+            text-transform: uppercase;
+        }
+
+        .nav-logo:hover { text-decoration: none; }
+
+        .btn {
+            font-family: inherit;
+            font-size: .72rem;
+            padding: 6px 16px;
+            border-radius: 4px;
+            border: 1px solid var(--border);
+            background: transparent;
+            color: var(--dim);
+            text-decoration: none;
+            letter-spacing: .05em;
+            cursor: pointer;
+            transition: opacity .15s, color .15s, border-color .15s;
+        }
+
+        .btn:hover { opacity: .75; text-decoration: none; }
+
+        .btn[aria-current="page"] { color: var(--accent); border-color: var(--accent); }
+
+        .theme-btn { min-width: 38px; text-align: center; }
+
+        .page-header {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 64px 48px 48px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            gap: 24px;
+        }
+
+        .page-header h1 {
+            font-size: clamp(1.6rem, 4vw, 2.4rem);
+            font-weight: 600;
+            color: var(--white);
+            letter-spacing: .1em;
+            line-height: 1;
+            margin-bottom: 12px;
+        }
+
+        .page-header p { font-size: .75rem; color: var(--dim); font-weight: 300; }
+
+        .doc-meta {
+            font-size: .65rem;
+            color: var(--muted);
+            text-align: right;
+            white-space: nowrap;
+        }
+
+        .doc-meta span {
+            display: block;
+            font-size: 1.4rem;
+            font-weight: 600;
+            color: var(--white);
+            letter-spacing: .05em;
+            line-height: 1.2;
+        }
+
+        .section-divider {
+            border: none;
+            border-top: 1px solid var(--border);
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 48px 48px 80px;
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 28px;
+        }
+
+        .section-label {
+            font-size: .62rem;
+            letter-spacing: .18em;
+            color: var(--muted);
+            text-transform: uppercase;
+            white-space: nowrap;
+        }
+
+        .section-line { flex: 1; height: 1px; background: var(--border); }
+
+        .legal-doc {
+            background: var(--surface);
+            border: 1px solid var(--accent);
+            border-radius: 6px;
+            padding: 8px 40px;
+        }
+
+        .doc-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 16px;
+            padding: 24px 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .doc-top strong { font-size: .8rem; color: var(--white); font-weight: 600; }
+        .doc-top time { font-size: .65rem; color: var(--muted); white-space: nowrap; }
+
+        .clause {
+            display: grid;
+            grid-template-columns: 44px 1fr;
+            gap: 16px;
+            padding: 24px 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .clause:last-child { border-bottom: none; }
+
+        .clause-num {
+            font-size: .7rem;
+            color: var(--accent);
+            letter-spacing: .1em;
+            padding-top: 3px;
+        }
+
+        .clause h2 {
+            font-size: .85rem;
+            font-weight: 500;
+            color: var(--white);
+            margin-bottom: 8px;
+        }
+
+        .clause p, .clause li { font-size: .78rem; color: var(--dim); line-height: 1.8; font-weight: 300; }
+        .clause p + p { margin-top: 8px; }
+
+        .clause ul { list-style: none; margin-top: 8px; }
+
+        .clause li { display: flex; gap: 10px; }
+
+        .clause li::before {
+            content: "—";
+            color: var(--accent);
+            flex: none;
+        }
+
+        .doc-note {
+            margin-top: 24px;
+            font-size: .68rem;
+            color: var(--muted);
+            text-align: center;
+        }
+
+        footer {
+            border-top: 1px solid var(--border);
+            padding: 24px 48px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .footer-copy { font-size: .65rem; color: var(--muted); letter-spacing: .05em; }
+        .footer-links { display: flex; gap: 20px; }
+
+        .footer-link {
+            font-size: .65rem;
+            color: var(--muted);
+            text-decoration: none;
+            letter-spacing: .05em;
+            transition: color .15s;
+        }
+
+        .footer-link:hover { color: var(--dim); text-decoration: none; }
+
+        @media (max-width: 700px) {
+            nav, footer { padding-left: 20px; padding-right: 20px; }
+            .nav-left { gap: 16px; }
+            .nav-left .nav-logo { font-size: .7rem; }
+            .page-header { padding: 40px 20px 32px; flex-direction: column; align-items: flex-start; }
+            .doc-meta { text-align: left; }
+            .container { padding: 32px 20px 60px; }
+            .legal-doc { padding: 4px 20px; }
+            .doc-top { flex-direction: column; gap: 4px; }
+            .clause { grid-template-columns: 1fr; gap: 4px; }
+            footer { flex-direction: column; align-items: flex-start; gap: 12px; }
+            .footer-links { flex-wrap: wrap; gap: 12px 20px; }
+        }
     </style>
 </head>
-<body class="mode">
+<body>
+    <nav>
+        <div class="nav-left">
+            <a class="nav-logo" href="index.html">WHITE WOLF</a>
+        </div>
+        <div class="nav-right">
+            <a class="btn" href="tos.html">TOS</a>
+            <a class="btn" href="cgu.html" aria-current="page">CGU</a>
+            <a class="btn" href="contributeur.html">contributors</a>
+            <button class="btn theme-btn" id="theme-toggle" type="button" aria-label="Changer de thème"><span id="theme-label" aria-hidden="true">☀</span></button>
+        </div>
+    </nav>
 
-    <button class="return">
-        <span id="sz">
-            Retour
-        </span>
-    </button>
+    <header class="page-header">
+        <div>
+            <h1>CGU</h1>
+            <p>Conditions Générales d’Utilisation — WHITEWOLF-TOOLS</p>
+        </div>
+        <div class="doc-meta">
+            <span>01</span>
+            version du 22/06/2026
+        </div>
+    </header>
 
-    <button id="light" class="lightbtn">
-        <span id="change" class="material-symbols-outlined">
-            light_mode
-        </span>
-    </button>
+    <hr class="section-divider">
 
-    <h1 style="display: flex; align-items: center; justify-content: center;">
-        CGU
-    </h1>
+    <main class="container">
+        <div class="section-header">
+            <span class="section-label">Informations légales</span>
+            <div class="section-line"></div>
+        </div>
 
+        <article class="legal-doc">
+            <div class="doc-top">
+                <strong>CGU — WHITEWOLF-TOOLS</strong>
+                <time datetime="2026-06-22">Dernière mise à jour : 22/06/2026</time>
+            </div>
 
-    <h2 style="display: flex; align-items: center; justify-content: center;">
-        CGU - change log 22/06/2026
-    </h2>
-    
-<div class="cg_p">
-    <strong>
-    <h2>📜 Conditions Générales d’Utilisation (CGU) – WHITEWOLF-TOOLS</h2>
+            <section class="clause">
+                <span class="clause-num">01</span>
+                <div>
+                    <h2>Objet</h2>
+                    <p>WHITEWOLF-TOOLS propose une suite d’outils et de scripts Python destinés au développement, à l’automatisation et à l’apprentissage.</p>
+                    <p>Ces outils sont fournis à des fins personnelles, éducatives et techniques.</p>
+                </div>
+            </section>
 
-    <h3>1. Objet</h3>
-    <p>
-    Le site WHITEWOLF-TOOLS propose une suite d’outils et de scripts destinés au développement et à l’automatisation.<br>
-    Ces outils sont fournis à des fins personnelles, éducatives et techniques.
-    </p>
+            <section class="clause">
+                <span class="clause-num">02</span>
+                <div>
+                    <h2>Acceptation des conditions</h2>
+                    <p>L’utilisation du site ou des outils implique l’acceptation pleine et entière des présentes CGU.</p>
+                    <p>Si vous n’acceptez pas ces conditions, vous devez cesser immédiatement d’utiliser le service.</p>
+                </div>
+            </section>
 
-    <h3>2. Acceptation des conditions</h3>
-    <p>
-    L’utilisation du site implique l’acceptation pleine et entière des présentes CGU.<br>
-    Si vous n’acceptez pas ces conditions, vous devez cesser d’utiliser le service.
-    </p>
+            <section class="clause">
+                <span class="clause-num">03</span>
+                <div>
+                    <h2>Accès au service</h2>
+                    <p>WHITEWOLF-TOOLS est accessible gratuitement, sauf mention contraire.</p>
+                    <p>Le service peut être modifié, suspendu ou interrompu à tout moment, sans préavis ni compensation.</p>
+                </div>
+            </section>
 
-    <h3>3. Accès au service</h3>
-    <p>
-    WHITEWOLF-TOOLS est accessible gratuitement, sauf mention contraire.<br>
-    Le service peut être modifié, suspendu ou interrompu à tout moment sans préavis.
-    </p>
+            <section class="clause">
+                <span class="clause-num">04</span>
+                <div>
+                    <h2>Utilisation autorisée</h2>
+                    <p>L’utilisateur s’engage à utiliser WHITEWOLF-TOOLS de manière légale et responsable.</p>
+                    <p>Sont strictement interdits :</p>
+                    <ul>
+                        <li>toute activité illégale ou nuisible ;</li>
+                        <li>le piratage, la décompilation ou la modification non autorisée des outils ;</li>
+                        <li>la surcharge volontaire du service (spam, abus de bots, déni de service) ;</li>
+                        <li>la redistribution ou la revente sans autorisation.</li>
+                    </ul>
+                </div>
+            </section>
 
-    <h3>4. Utilisation autorisée</h3>
-    <p>L’utilisateur s’engage à utiliser WHITEWOLF-TOOLS de manière légale et responsable.</p>
+            <section class="clause">
+                <span class="clause-num">05</span>
+                <div>
+                    <h2>Responsabilité</h2>
+                    <p>L’éditeur ne peut être tenu responsable des dommages, pertes de données ou interruptions résultant de l’utilisation des outils.</p>
+                    <p>L’utilisateur reste seul responsable des actions qu’il accomplit avec WHITEWOLF-TOOLS.</p>
+                </div>
+            </section>
 
-    <p>
-    Sont strictement interdits :<br><br>
+            <section class="clause">
+                <span class="clause-num">06</span>
+                <div>
+                    <h2>Propriété intellectuelle</h2>
+                    <p>Tous les éléments du site et des scripts sont protégés et ne peuvent être copiés sans autorisation, sauf licence explicite (MIT).</p>
+                </div>
+            </section>
 
-    toute utilisation à des fins illégales<br>
-    piratage, décompilation ou modification non autorisée<br>
-    surcharge volontaire du service (spam, bot abuse)<br>
-    redistribution sans autorisation
-    </p>
+            <section class="clause">
+                <span class="clause-num">07</span>
+                <div>
+                    <h2>Données</h2>
+                    <p>Aucune donnée personnelle n’est collectée volontairement.</p>
+                    <p>Les outils fonctionnent localement et ne transmettent pas d’informations à des services tiers, sauf indication contraire.</p>
+                </div>
+            </section>
 
-    <h3>5. Responsabilité</h3>
-    <p>
-    L’éditeur ne peut être tenu responsable des dommages, pertes de données ou interruptions du service.
-    </p>
+            <section class="clause">
+                <span class="clause-num">08</span>
+                <div>
+                    <h2>Modification</h2>
+                    <p>Les présentes CGU peuvent être modifiées à tout moment. La version publiée sur cette page fait foi.</p>
+                </div>
+            </section>
 
-    <h3>6. Propriété intellectuelle</h3>
-    <p>
-    Tous les éléments du site sont protégés et ne peuvent pas être copiés sans autorisation.
-    </p>
+            <section class="clause">
+                <span class="clause-num">09</span>
+                <div>
+                    <h2>Droit applicable</h2>
+                    <p>Les présentes CGU sont régies par le droit applicable du pays de l’éditeur.</p>
+                    <p>Tout litige relève des juridictions compétentes de ce pays.</p>
+                </div>
+            </section>
+        </article>
 
-    <h3>7. Données</h3>
-    <p>
-    Aucune donnée personnelle n’est collectée volontairement.
-    </p>
+        <p class="doc-note">Une question ? <a href="https://github.com/Python-loving/WHITEWOLF-TOOLS/issues" target="_blank" rel="noopener">Ouvrir une issue sur GitHub ↗</a></p>
+    </main>
 
-    <h3>8. Modification</h3>
-    <p>
-    Les CGU peuvent être modifiées à tout moment.
-    </p>
+    <footer>
+        <span class="footer-copy">© 2026 WHITE WOLF — MIT License</span>
+        <div class="footer-links">
+            <a class="footer-link" href="index.html">Accueil</a>
+            <a class="footer-link" href="tos.html">TOS</a>
+            <a class="footer-link" href="contributeur.html">Contributors</a>
+            <a class="footer-link" href="https://github.com/Python-loving/WHITEWOLF-TOOLS">GitHub</a>
+        </div>
+    </footer>
 
-    <h3>9. Droit applicable</h3>
-    <p>
-    Les présentes CGU sont régies par le droit applicable du pays de l’éditeur.
-    </p>
+    <script>
+        (() => {
+            const root = document.documentElement;
+            const toggle = document.getElementById("theme-toggle");
+            const label = document.getElementById("theme-label");
 
-    </div>
-    </strong>
-    <script src="static/script.js"></script>
+            if (localStorage.getItem("ww-theme") === "light") {
+                root.dataset.theme = "light";
+                label.textContent = "☾";
+            }
+
+            toggle.addEventListener("click", () => {
+                const light = root.dataset.theme !== "light";
+                root.dataset.theme = light ? "light" : "dark";
+                label.textContent = light ? "☾" : "☀";
+                localStorage.setItem("ww-theme", light ? "light" : "dark");
+            });
+        })();
+    </script>
 </body>
 </html>
