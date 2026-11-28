@@ -66,6 +66,8 @@ from code.kylog import kylog
 from code.grabip import grabip
 from code.screener import screen
 from code.contributeur import contributeur
+from code.bruteforcing.snapchat import scrap
+from code.dirhunter.dirhunter import verification as dirhunter
 
 def rpc():
     try:
@@ -98,17 +100,16 @@ def rpc():
 def devtools():
     os.system("cls")
     choix = input(f"""{MAGENTA}
-    ████▄  ██████ ██  ██ ██████ ▄████▄ ▄████▄ ██     ▄█████ 
-    ██  ██ ██▄▄   ██▄▄██   ██   ██  ██ ██  ██ ██     ▀▀▀▄▄▄ 
-    ████▀  ██▄▄▄▄  ▀██▀    ██   ▀████▀ ▀████▀ ██████ █████▀ 
-                                                        
+    ████▄  ██████ ██  ██ ██████ ▄████▄ ▄████▄ ██     ▄█████
+    ██  ██ ██▄▄   ██▄▄██   ██   ██  ██ ██  ██ ██     ▀▀▀▄▄▄
+    ████▀  ██▄▄▄▄  ▀██▀    ██   ▀████▀ ▀████▀ ██████ █████▀
+
     Devtools for xql : """)
     f = Figlet(font="slant")
     print(f.renderText(choix))
 
 # Just for xql ( devtools() )
 
-# ANCHOR - Command thread 
 threading.Thread(target=rpc, daemon=True).start()
 
 def show_informations():
@@ -124,28 +125,28 @@ while True:
     choix = input(f""" {WHITE}
             ██╗    ██╗██╗  ██╗██╗████████╗███████╗██╗    ██╗ ██████╗ ██╗     ███████╗
             ██║    ██║██║  ██║██║╚══██╔══╝██╔════╝██║    ██║██╔═══██╗██║     ██╔════╝
-            ██║ █╗ ██║███████║██║   ██║   █████╗  ██║ █╗ ██║██║   ██║██║     █████╗  
-            ██║███╗██║██╔══██║██║   ██║   ██╔══╝  ██║███╗██║██║   ██║██║     ██╔══╝  
-            ╚███╔███╔╝██║  ██║██║   ██║   ███████╗╚███╔███╔╝╚██████╔╝███████╗██║     
-             ╚══╝╚══╝ ╚═╝  ╚═╝╚═╝   ╚═╝   ╚══════╝ ╚══╝╚══╝  ╚═════╝ ╚══════╝╚═╝     
-        [I]. Informations                                      
+            ██║ █╗ ██║███████║██║   ██║   █████╗  ██║ █╗ ██║██║   ██║██║     █████╗
+            ██║███╗██║██╔══██║██║   ██║   ██╔══╝  ██║███╗██║██║   ██║██║     ██╔══╝
+            ╚███╔███╔╝██║  ██║██║   ██║   ███████╗╚███╔███╔╝╚██████╔╝███████╗██║
+             ╚══╝╚══╝ ╚═╝  ╚═╝╚═╝   ╚═╝   ╚══════╝ ╚══╝╚══╝  ╚═════╝ ╚══════╝╚═╝
+        [I]. Informations
 
             1. [Lookup]    4. [Covid]   7. [Quit]
             2. [Sécurity]  5. [Automation]
             3. [Discord]   6. [Contributeur]
 
             Fais ton choix : """).lower()
-        
+
     if  choix == "1":
         os.system("cls")
         choix2 = input(f""" {WHITE}
-                            ██╗      ██████╗  ██████╗ ██╗  ██╗██╗   ██╗██████╗ 
+                            ██╗      ██████╗  ██████╗ ██╗  ██╗██╗   ██╗██████╗
                             ██║     ██╔═══██╗██╔═══██╗██║ ██╔╝██║   ██║██╔══██╗
                             ██║     ██║   ██║██║   ██║█████╔╝ ██║   ██║██████╔╝
-                            ██║     ██║   ██║██║   ██║██╔═██╗ ██║   ██║██╔═══╝ 
-                            ███████╗╚██████╔╝╚██████╔╝██║  ██╗╚██████╔╝██║     
-                            ╚══════╝ ╚═════╝  ╚═════╝ ╚═╝  ╚═╝ ╚═════╝ ╚═╝     
-                    [I]. Informations                                      
+                            ██║     ██║   ██║██║   ██║██╔═██╗ ██║   ██║██╔═══╝
+                            ███████╗╚██████╔╝╚██████╔╝██║  ██╗╚██████╔╝██║
+                            ╚══════╝ ╚═════╝  ╚═════╝ ╚═╝  ╚═╝ ╚═════╝ ╚═╝
+                    [I]. Informations
 
                             1. [IP]          4. [Google]      7. [Github]      10. [4C Tiktok]  13. [SSL / TLS]    16. [Holehe]
                             2. [Number]      5. [Dns]         8. [Leak Mail]   11. [4C Github]  14. [Roblox]       17. [Quit]
@@ -175,19 +176,19 @@ while True:
 
         elif choix2 == "8":
             leak()
-        
+
         elif choix2 == "9":
             archive()
 
         elif choix2 == "10":
             tiktok()
-        
+
         elif choix2 == "11":
             git()
-        
+
         elif choix2 == "12":
             ip()
-        
+
         elif choix2 == "13":
             domaine()
 
@@ -210,26 +211,25 @@ while True:
             time.sleep(2)
             break
 
-    # Menu sécurity
     elif choix == "2":
         os.system("cls")
         choix3 = input(f""" {WHITE}
         ███████╗███████╗ ██████╗██╗   ██╗██████╗ ██╗████████╗██╗   ██╗
         ██╔════╝██╔════╝██╔════╝██║   ██║██╔══██╗██║╚══██╔══╝╚██╗ ██╔╝
-        ███████╗█████╗  ██║     ██║   ██║██████╔╝██║   ██║    ╚████╔╝ 
-        ╚════██║██╔══╝  ██║     ██║   ██║██╔══██╗██║   ██║     ╚██╔╝  
-        ███████║███████╗╚██████╗╚██████╔╝██║  ██║██║   ██║      ██║   
-        ╚══════╝╚══════╝ ╚═════╝ ╚═════╝ ╚═╝  ╚═╝╚═╝   ╚═╝      ╚═╝   
-    [I]. Informations    
-        1. [PROXY(VPN)]     4. [Scraper] 7. [Spam Telegram]  10. [Pentest Web]  13. [Quit]
-        2. [Gen Password]   5. [Whois]   8. [Passwd Manager] 11. [Webcam]
+        ███████╗█████╗  ██║     ██║   ██║██████╔╝██║   ██║    ╚████╔╝
+        ╚════██║██╔══╝  ██║     ██║   ██║██╔══██╗██║   ██║     ╚██╔╝
+        ███████║███████╗╚██████╗╚██████╔╝██║  ██║██║   ██║      ██║
+        ╚══════╝╚══════╝ ╚═════╝ ╚═════╝ ╚═╝  ╚═╝╚═╝   ╚═╝      ╚═╝
+    [I]. Informations
+        1. [PROXY(VPN)]     4. [Scraper] 7. [Spam Telegram]  10. [Pentest Web]  13. [Website hunt]
+        2. [Gen Password]   5. [Whois]   8. [Passwd Manager] 11. [Webcam]       14. [Quit]
         3. [Status Website] 6. [Gen IP]  9. [Osint]          12. [Ip reput]
             {WHITE}
         Fais ton choix : """).lower()
 
         if choix3 == "1":
             vpn()
-        
+
         elif choix3 == "2":
             password()
 
@@ -238,7 +238,7 @@ while True:
 
         elif choix3 == "4":
             scraper()
-        
+
         elif choix3 == "5":
             whois()
 
@@ -247,7 +247,7 @@ while True:
 
         elif choix3 == "7":
             tlgrm()
-        
+
         elif choix3 == "8":
             passwdmanage()
 
@@ -256,31 +256,34 @@ while True:
 
         elif choix3 == "10":
             pentest_web()
-        
+
         elif choix3 == "11":
             webcam()
-        
+
         elif choix3 == "12":
             ip_reputation()
+
+        elif choix3 == "13":
+            dirhunter()
 
         elif choix3 == "i":
             show_informations()
 
-        elif choix3 == "13":
+        elif choix3 == "14":
             print("Au-Revoir a bientot l'amis")
             time.sleep(2)
             break
-    # catgegories
+
     elif choix == "3":
         os.system("cls")
         discord = input(f""" {WHITE}
-            ██████╗ ██╗███████╗ ██████╗ ██████╗ ██████╗ ██████╗ 
+            ██████╗ ██╗███████╗ ██████╗ ██████╗ ██████╗ ██████╗
             ██╔══██╗██║██╔════╝██╔════╝██╔═══██╗██╔══██╗██╔══██╗
             ██║  ██║██║███████╗██║     ██║   ██║██████╔╝██║  ██║
             ██║  ██║██║╚════██║██║     ██║   ██║██╔══██╗██║  ██║
             ██████╔╝██║███████║╚██████╗╚██████╔╝██║  ██║██████╔╝
-            ╚═════╝ ╚═╝╚══════╝ ╚═════╝ ╚═════╝ ╚═╝  ╚═╝╚═════╝ 
-        [I]. Informations               
+            ╚═════╝ ╚═╝╚══════╝ ╚═════╝ ╚═════╝ ╚═╝  ╚═╝╚═════╝
+        [I]. Informations
 
             1. [Nitro Gen]       4. [Token BruteForce]  7. [rpc_conf]   10. [Quit]
             2. [Spaming Webhook] 5. [Bot to id]         8. [Token check]
@@ -288,23 +291,21 @@ while True:
                 {WHITE}
             Choisis : """).lower()
 
-        # Nitro gen
         if discord == "1":
             nitro()
 
-        # Webhook
         elif discord == "2":
             webhookspam()
 
         elif discord == "3":
             os.system("cls")
             print("""
-                ██████╗  █████╗ ██████╗ ██╗  ██╗    ██╗    ██╗███████╗██████╗ 
+                ██████╗  █████╗ ██████╗ ██╗  ██╗    ██╗    ██╗███████╗██████╗
                 ██╔══██╗██╔══██╗██╔══██╗██║ ██╔╝    ██║    ██║██╔════╝██╔══██╗
                 ██║  ██║███████║██████╔╝█████╔╝     ██║ █╗ ██║█████╗  ██████╔╝
                 ██║  ██║██╔══██║██╔══██╗██╔═██╗     ██║███╗██║██╔══╝  ██╔══██╗
                 ██████╔╝██║  ██║██║  ██║██║  ██╗    ╚███╔███╔╝███████╗██████╔╝
-                ╚═════╝ ╚═╝  ╚═╝╚═╝  ╚═╝╚═╝  ╚═╝     ╚══╝╚══╝ ╚══════╝╚═════╝  
+                ╚═════╝ ╚═╝  ╚═╝╚═╝  ╚═╝╚═╝  ╚═╝     ╚══╝╚══╝ ╚══════╝╚═════╝
                 """)
             try:
                 for category, content in links.items():
@@ -330,16 +331,16 @@ while True:
 
         elif discord == "6":
             discord_checker()
-            
+
         elif discord == "7":
             rpc_conf()
-        
+
         elif discord == "8":
             tokenchecker()
-        
+
         elif discord == "9":
             sender()
-        
+
         elif discord == "i":
             show_informations()
 
@@ -347,18 +348,18 @@ while True:
             print("Aurevoir l'amis")
             time.sleep(2)
             break
-            
+
     elif choix == "4":
         try:
             os.system("cls")
             covid = input(f""" {WHITE}
-                 ██████╗ ██████╗ ██╗   ██╗██╗██████╗      ██╗ █████╗ 
+                 ██████╗ ██████╗ ██╗   ██╗██╗██████╗      ██╗ █████╗
                 ██╔════╝██╔═══██╗██║   ██║██║██╔══██╗    ███║██╔══██╗
                 ██║     ██║   ██║██║   ██║██║██║  ██║    ╚██║╚██████║
                 ██║     ██║   ██║╚██╗ ██╔╝██║██║  ██║     ██║ ╚═══██║
                 ╚██████╗╚██████╔╝ ╚████╔╝ ██║██████╔╝     ██║ █████╔╝
-                ╚═════╝ ╚═════╝   ╚═══╝  ╚═╝╚═════╝      ╚═╝ ╚════╝ 
-                
+                ╚═════╝ ╚═════╝   ╚═══╝  ╚═╝╚═════╝      ╚═╝ ╚════╝
+
                 1. [KeyLogger]  4. [Build Covid]
                 2. [Grabing IP] 5. [Quit]
                 3. [ScreenShot]
@@ -367,10 +368,10 @@ while True:
                 Fais ton choix : """)
         except ValueError as e:
             print(f"Error {e}")
-        
+
         if covid == "1":
             kylog()
-        
+
         elif covid == "2":
             grabip()
 
@@ -381,18 +382,18 @@ while True:
             try:
                 os.system("cls")
                 webhook = input(f"""{MAGENTA}
-                                                                                
-                ██  ██ ██ █████▄  ██  ██ ▄█████   █████▄ ██  ██ ██ ██     ████▄  
-                ██▄▄██ ██ ██▄▄██▄ ██  ██ ▀▀▀▄▄▄   ██▄▄██ ██  ██ ██ ██     ██  ██ 
-                 ▀██▀  ██ ██   ██ ▀████▀ █████▀   ██▄▄█▀ ▀████▀ ██ ██████ ████▀  
-                
+
+                ██  ██ ██ █████▄  ██  ██ ▄█████   █████▄ ██  ██ ██ ██     ████▄
+                ██▄▄██ ██ ██▄▄██▄ ██  ██ ▀▀▀▄▄▄   ██▄▄██ ██  ██ ██ ██     ██  ██
+                 ▀██▀  ██ ██   ██ ▀████▀ █████▀   ██▄▄█▀ ▀████▀ ██ ██████ ████▀
+
                 Met Ton Webhook : """)
             except ValueError as e:
                 print(f"Error {e}")
 
             with open("config.json", "w", encoding="utf-8") as f:
                 json.dump({"webhook": webhook}, f, ensure_ascii=False, indent=4)
-                
+
             builder()
 
         elif covid == "5":
@@ -401,31 +402,36 @@ while True:
             break
     elif choix == "5":
         automation = input(f"""{MAGENTA}
-        ▄████▄ ██  ██ ██████ ▄████▄ ██▄  ▄██ ▄████▄ ██████ ██ ▄████▄ ███  ██ 
-        ██▄▄██ ██  ██   ██   ██  ██ ██ ▀▀ ██ ██▄▄██   ██   ██ ██  ██ ██ ▀▄██ 
-        ██  ██ ▀████▀   ██   ▀████▀ ██    ██ ██  ██   ██   ██ ▀████▀ ██   ██ 
-                                                                        
+        ▄████▄ ██  ██ ██████ ▄████▄ ██▄  ▄██ ▄████▄ ██████ ██ ▄████▄ ███  ██
+        ██▄▄██ ██  ██   ██   ██  ██ ██ ▀▀ ██ ██▄▄██   ██   ██ ██  ██ ██ ▀▄██
+        ██  ██ ▀████▀   ██   ▀████▀ ██    ██ ██  ██   ██   ██ ▀████▀ ██   ██
+
         i. [Information]
 
-        1. [Instagram Auto Follow]           
-        2. [Quit]
-                        
-                            
+        1. [Instagram Auto Follow]
+        2. [BruteForcing Snapchat]
+        3. [Quit]
+
+
         Fais ton choix : """)
-        
+
         if automation == "1":
             instaautomation()
+
         elif automation == "2":
+            scrap()
+
+        elif automation == "3":
             print(f"Tu va quitté")
             time.sleep(3)
             break
+
         elif automation == "i":
             show_informations()
 
     elif choix == "6":
         contributeur()
 
-    # Ici on a mis le quit si la personne a lancé sans fair expres
     elif choix == "7":
         print("Au-Revoir a bientot l'ami")
         time.sleep(2)

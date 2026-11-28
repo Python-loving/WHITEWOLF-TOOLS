@@ -11,7 +11,7 @@ def contributeur():
         contributors = response.json()
 
         for contributor in contributors:
-            print(f"https://github.com/{contributor["login"]}")
+            print(f"https://github.com/{contributor['login']}")
             time.sleep(0.5)
         time.sleep(5)
     else:
