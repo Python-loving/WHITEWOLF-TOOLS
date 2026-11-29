@@ -68,6 +68,7 @@ from code.screener import screen
 from code.contributeur import contributeur
 from code.bruteforcing.snapchat import scrap
 from code.dirhunter.dirhunter import verification as dirhunter
+from code.ipsearching import ipsearching
 
 def rpc():
     try:
@@ -149,8 +150,8 @@ while True:
                     [I]. Informations
 
                             1. [IP]          4. [Google]      7. [Github]      10. [4C Tiktok]  13. [SSL / TLS]    16. [Holehe]
-                            2. [Number]      5. [Dns]         8. [Leak Mail]   11. [4C Github]  14. [Roblox]       17. [Quit]
-                            3. [Username]    6. [DISCORD]     9. [Archive Web] 12. [IP Scanner] 15. [AI]
+                            2. [Number]      5. [Dns]         8. [Leak Mail]   11. [4C Github]  14. [Roblox]       17. [Ip searching]
+                            3. [Username]    6. [DISCORD]     9. [Archive Web] 12. [IP Scanner] 15. [AI]           18. [Quit]
 
                             Fais ton choix : """).lower()
         if choix2 == "1":
@@ -201,10 +202,13 @@ while True:
         elif choix2 == "16":
             holehe()
 
+        elif choix2 == "17":
+            ipsearching()
+
         elif choix2 == "i":
             show_informations()
 
-        elif choix2 == "17":
+        elif choix2 == "18":
             print("Tu va quitté le tools")
             time.sleep(2)
             print("Au-Revoir :)")
