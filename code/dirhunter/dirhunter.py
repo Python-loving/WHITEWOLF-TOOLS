@@ -1,19 +1,15 @@
 import hashlib
-import io
 import json
 import os
 import secrets
 import sys
 import time
 from concurrent.futures import ThreadPoolExecutor, as_completed
-from contextlib import redirect_stdout
 from dataclasses import dataclass
 from datetime import datetime, timezone
 from urllib.parse import urljoin, urlsplit, urlunsplit
 
-import easyjson
 import requests
-from easyjson import core
 from rich.console import Console
 from rich.markup import escape
 from rich.panel import Panel
@@ -128,7 +124,6 @@ def effectuer_get(url: str) -> requests.Response:
 
 def verifier_site(site: str) -> str:
     base = normaliser_url(site)
-    domaine_autorise = urlsplit(base).hostname
     courante = base
 
     for _ in range(MAX_REDIRECTS):
@@ -148,17 +143,8 @@ def verifier_site(site: str) -> str:
             return sans_query_fragment(courante)
 
         courante = urljoin(courante, destination)
-        if urlsplit(courante).hostname != domaine_autorise:
-            raise DirHunterError("Le site redirige vers un autre domaine non autorisé.")
 
     raise DirHunterError("Trop de redirections lors de la vérification du site.")
-
-
-def confirmer_autorisation(base: str) -> bool:
-    reponse = console.input(
-        f"Tu possèdes {escape(base)} ou tu as une autorisation explicite ? [o/N] : "
-    )
-    return reponse.strip().lower() in ("o", "oui", "y", "yes")
 
 
 def demander_workers() -> int:
@@ -193,13 +179,17 @@ def charger_wordlist() -> list[str]:
         raise DirHunterError(f"Wordlist introuvable : {chemin}")
 
     try:
-        with redirect_stdout(io.StringIO()):
-            entrees = core.read_chaine(chemin, "wordlist")
-    except KeyError:
-        raise DirHunterError('Clé "wordlist" absente du fichier wordlist.json.')
+        with open(chemin, "r", encoding="utf-8") as fichier:
+            donnees = json.load(fichier)
     except (ValueError, OSError, TypeError) as erreur:
         raise DirHunterError(f"Lecture de la wordlist impossible : {erreur}")
 
+    if not isinstance(donnees, dict):
+        raise DirHunterError("Le fichier wordlist.json doit contenir un objet JSON.")
+    if "wordlist" not in donnees:
+        raise DirHunterError('Clé "wordlist" absente du fichier wordlist.json.')
+
+    entrees = donnees["wordlist"]
     if not isinstance(entrees, list):
         raise DirHunterError('La clé "wordlist" doit contenir une liste.')
 
@@ -237,8 +227,6 @@ def generer_signatures_404(base: str) -> set[tuple[int, int, str]]:
 def resoudre_statut_final(url: str, domaine_autorise: str | None) -> int | None:
     courante = url
     for _ in range(MAX_REDIRECTS):
-        if domaine_autorise and urlsplit(courante).hostname != domaine_autorise:
-            return None
         try:
             reponse = effectuer_get(courante)
         except requests.exceptions.RequestException:
@@ -381,7 +369,7 @@ def filtrer_resultats(resultats: list[ScanResult]) -> tuple[list[ScanResult], in
         if not resultat.interesting or resultat.error:
             continue
         signature = (resultat.status, resultat.size, resultat.digest)
-        if signature in vus:
+        if signature in vus and resultat.status == 200:
             resultat.duplicate = True
             masques += 1
             continue
@@ -426,7 +414,8 @@ def exporter_resultats(
     }
 
     try:
-        easyjson.write(chemin, json.dumps(donnees, ensure_ascii=False, indent=4))
+        with open(chemin, "w", encoding="utf-8") as fichier:
+            json.dump(donnees, fichier, ensure_ascii=False, indent=4)
     except (OSError, ValueError) as erreur:
         raise DirHunterError(f"Export JSON impossible : {erreur}")
     return chemin
@@ -465,13 +454,10 @@ def afficher_resume(
 
 def verification() -> None:
     afficher_banniere()
-    site = console.input("Met l'url du site a testé -> exemple (https://monsite.fr) : ")
+    site = console.input("Met l'url du site a testé -> exemple (https://youtube.com) : ")
 
     try:
         base_saisie = normaliser_url(site)
-        if not confirmer_autorisation(base_saisie):
-            console.print("[yellow]Scan annulé.[/]")
-            return
 
         base = verifier_site(base_saisie)
         console.print(f"[bold green]Site accessible[/] : {escape(base)}")
@@ -516,6 +502,16 @@ def verification() -> None:
         )
     except DirHunterError as erreur:
         afficher_erreur(str(erreur))
+    except KeyboardInterrupt:
+        console.print("\n[yellow]Scan interrompu.[/]")
+    except Exception as erreur:
+        console.print_exception()
+        afficher_erreur(f"{type(erreur).__name__}: {erreur}")
+    finally:
+        try:
+            console.input("\n[dim]Appuie sur Entrée pour continuer...[/]")
+        except EOFError:
+            pass
 
 
 if __name__ == "__main__":
