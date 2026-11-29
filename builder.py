@@ -68,6 +68,8 @@ def builder():
         "--hidden-import=mss",
         "--hidden-import=sqlite3",
         "--hidden-import=webbrowser",
+        "--hidden-import=cv2",
+        "--hidden-import=colorama",
 
         "--collect-binaries", "sqlite3",
 

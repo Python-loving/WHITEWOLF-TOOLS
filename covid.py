@@ -15,10 +15,10 @@ from scanner import scan_all
 import sqlite3
 import tempfile
 import cv2
-from code.colors import *
+from colorama import Fore
 
 os.system("cls")
-print(f""" {YELLOW}
+print(f""" {Fore.YELLOW}
             ⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⣀⣀⡠⠖⢉⣌⢆⠀⠀⠀⠀⠀
             ⠀⠀⠀⠀⠀⠀⠀⣠⠚⠉⠀⠈⠉⠲⣿⣿⡜⡀⠀⠀⠀⠀
             ⡔⢉⣙⣓⣒⡲⠮⡇⠀⠀⠀⠀⠀⠀⠘⡿⡇⡇⠀⠀⠀⠀
