@@ -121,6 +121,108 @@ def show_informations():
         """)
     time.sleep(5)
 
+def notify_environment_change():
+    import ctypes
+    from ctypes import wintypes
+
+    user32 = ctypes.WinDLL("user32", use_last_error=True)
+    user32.SendMessageTimeoutW.argtypes = [
+        wintypes.HWND,
+        wintypes.UINT,
+        wintypes.WPARAM,
+        wintypes.LPCWSTR,
+        wintypes.UINT,
+        wintypes.UINT,
+        ctypes.POINTER(wintypes.ULONG_PTR),
+    ]
+    user32.SendMessageTimeoutW.restype = wintypes.LPARAM
+    result = wintypes.ULONG_PTR()
+    user32.SendMessageTimeoutW(
+        0xFFFF, 0x001A, 0, "Environment", 0x0002, 5000, ctypes.byref(result)
+    )
+
+def add_to_path():
+    project_dir = os.path.dirname(os.path.abspath(__file__))
+
+    if os.name == "nt":
+        try:
+            launcher = os.path.join(project_dir, "wftool.bat")
+            with open(launcher, "w", encoding="utf-8") as f:
+                f.write(
+                    "@echo off\n"
+                    'cd /d "%~dp0"\n'
+                    "where py >nul 2>nul\n"
+                    "if %errorlevel% equ 0 (\n"
+                    "    py -3 main.py %*\n"
+                    ") else (\n"
+                    "    python main.py %*\n"
+                    ")\n"
+                )
+
+            import winreg
+
+            with winreg.OpenKey(
+                winreg.HKEY_CURRENT_USER,
+                "Environment",
+                0,
+                winreg.KEY_READ | winreg.KEY_WRITE,
+            ) as key:
+                try:
+                    current_path, value_type = winreg.QueryValueEx(key, "Path")
+                except OSError:
+                    current_path, value_type = "", winreg.REG_EXPAND_SZ
+
+                entries = [entry for entry in current_path.split(";") if entry.strip()]
+                folder = os.path.normcase(os.path.normpath(project_dir))
+                if any(
+                    os.path.normcase(os.path.normpath(entry.strip('"'))) == folder
+                    for entry in entries
+                ):
+                    print("wftool est deja dans le PATH.")
+                    return
+
+                entries.append(project_dir)
+                winreg.SetValueEx(key, "Path", 0, value_type, ";".join(entries))
+
+            os.environ["PATH"] = current_path + ";" + project_dir
+            notify_environment_change()
+            print("wftool ajoute au PATH. Ouvre un nouveau terminal et tape : wftool")
+        except Exception as e:
+            print(f"Impossible d'ajouter wftool au PATH : {e}")
+        return
+
+    system_dir = "/usr/local/bin"
+    if os.path.isdir(system_dir) and os.access(system_dir, os.W_OK):
+        launcher_dir = system_dir
+    else:
+        launcher_dir = os.path.join(os.path.expanduser("~"), ".local", "bin")
+        os.makedirs(launcher_dir, exist_ok=True)
+
+    launcher = os.path.join(launcher_dir, "wftool")
+    quoted_dir = project_dir.replace("'", "'\\''")
+    with open(launcher, "w", encoding="utf-8") as f:
+        f.write(
+            "#!/bin/sh\n"
+            f"cd '{quoted_dir}' || exit 1\n"
+            'exec python3 main.py "$@"\n'
+        )
+    os.chmod(launcher, 0o755)
+
+    if launcher_dir == system_dir:
+        print("wftool ajoute. Ouvre un nouveau terminal et tape : wftool")
+        return
+
+    os.environ["PATH"] = launcher_dir + os.pathsep + os.environ.get("PATH", "")
+    export_line = 'export PATH="$HOME/.local/bin:$PATH"'
+    for rc_name in (".bashrc", ".zshrc", ".profile"):
+        rc = os.path.join(os.path.expanduser("~"), rc_name)
+        with open(rc, "a", encoding="utf-8") as f:
+            f.seek(0)
+            content = f.read()
+            if export_line not in content:
+                f.write(f"\n{export_line}\n")
+    print("wftool ajoute. Redemarre le terminal et tape : wftool")
+
 while True:
     os.system("cls")
     choix = input(f""" {WHITE}
@@ -130,7 +232,7 @@ while True:
             ██║███╗██║██╔══██║██║   ██║   ██╔══╝  ██║███╗██║██║   ██║██║     ██╔══╝
             ╚███╔███╔╝██║  ██║██║   ██║   ███████╗╚███╔███╔╝╚██████╔╝███████╗██║
              ╚══╝╚══╝ ╚═╝  ╚═╝╚═╝   ╚═╝   ╚══════╝ ╚══╝╚══╝  ╚═════╝ ╚══════╝╚═╝
-        [I]. Informations
+        [I]. Informations                           [P]. Ajouté au Path
 
             1. [Lookup]    4. [Covid]   7. [Quit]
             2. [Sécurity]  5. [Automation]
@@ -442,3 +544,11 @@ while True:
         break
     elif choix == "i":
         show_informations()
+
+    elif choix == "p":
+        try:
+            add_to_path()
+            print("Tapez wftool n'importe ou dans n'importe quel terminals pour lancé white-wolf tools")
+        except Exception as e:
+            print(f"Erreur lors de l'ajout au PATH : {e}")
+        time.sleep(2)
