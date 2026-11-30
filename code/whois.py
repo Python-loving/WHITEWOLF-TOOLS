@@ -1,19 +1,19 @@
-from code.colors import *  
+from code.colors import *
 
 def whois():
     try:
-        whois = input(f""" {RED}
+        whois = input(f"""{RED}
             ██╗    ██╗██╗  ██╗ ██████╗ ██╗███████╗
             ██║    ██║██║  ██║██╔═══██╗██║██╔════╝
             ██║ █╗ ██║███████║██║   ██║██║███████╗
             ██║███╗██║██╔══██║██║   ██║██║╚════██║
             ╚███╔███╔╝██║  ██║╚██████╔╝██║███████║
             ╚══╝╚══╝ ╚═╝  ╚═╝ ╚═════╝ ╚═╝╚══════╝
-            
+
             Met le lien de ton site : """)
     except ValueError as e:
         print(f"Error {e}")
-    
+
     try:
         data = whois.whois(whois)
         print(f"Domaine : {data.domain_name}")
