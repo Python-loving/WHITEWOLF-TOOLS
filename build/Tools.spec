@@ -1,21 +1,16 @@
 # -*- mode: python ; coding: utf-8 -*-
 from PyInstaller.utils.hooks import collect_dynamic_libs
-from PyInstaller.utils.hooks import collect_all
 
-datas = [('C:\\Users\\sionukk\\Desktop\\WHITEWOLF-TOOLS\\scanner.py', '.'), ('C:\\Users\\sionukk\\Desktop\\WHITEWOLF-TOOLS\\config.json', '.')]
 binaries = []
-hiddenimports = ['requests', 'pynput.keyboard', 'mss', 'sqlite3', 'webbrowser', 'cv2', 'colorama', 'asyncio', 're', 'subprocess', 'pathlib', 'uuid', 'telegram', 'telegram.ext', 'telegram.ext._application', 'telegram.ext._handlers', 'telegram.ext._handlers.commandhandler', 'telegram.ext._handlers.messagehandler', 'telegram.ext.filters']
 binaries += collect_dynamic_libs('sqlite3')
-tmp_ret = collect_all('telegram')
-datas += tmp_ret[0]; binaries += tmp_ret[1]; hiddenimports += tmp_ret[2]
 
 
 a = Analysis(
     ['..\\obf\\covid.py'],
     pathex=['.'],
     binaries=binaries,
-    datas=datas,
-    hiddenimports=hiddenimports,
+    datas=[('C:\\Users\\sionukk\\Desktop\\WHITEWOLF-TOOLS\\scanner.py', '.'), ('C:\\Users\\sionukk\\Desktop\\WHITEWOLF-TOOLS\\config.json', '.')],
+    hiddenimports=['requests', 'pynput.keyboard', 'mss', 'sqlite3', 'webbrowser', 'cv2', 'colorama'],
     hookspath=[],
     hooksconfig={},
     runtime_hooks=[],
@@ -44,5 +39,5 @@ exe = EXE(
     target_arch=None,
     codesign_identity=None,
     entitlements_file=None,
-    icon=['C:\\Users\\sionukk\\Downloads\\Icon.ico'],
+    icon=['C:\\Users\\sionukk\\Downloads\\Ghidra_Logo.ico'],
 )
